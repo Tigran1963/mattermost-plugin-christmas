@@ -1,0 +1,51 @@
+/* The header keeps its original content height, with a strip above its controls. */
+#global-header.Christmas-GarlandHost {
+    box-sizing: content-box;
+    padding-block-start: var(--spacing-m, 16px);
+}
+
+.Christmas-Garland {
+    height: var(--spacing-m, 16px);
+    background-image:
+        radial-gradient(ellipse 4px 5px at 12px 6px, #fff4d2 14%, #ffc96e 51%, #ffc96e40 76%, transparent),
+        radial-gradient(ellipse 4px 5px at 36px 8px, #ffe8de 14%, #ff8e86 51%, #ff8e8640 76%, transparent),
+        radial-gradient(ellipse 4px 5px at 60px 6px, #e1f9f2 14%, #7dd9bd 51%, #7dd9bd40 76%, transparent),
+        radial-gradient(ellipse 4px 5px at 84px 8px, #e8f4ff 14%, #8bbff0 51%, #8bbff040 76%, transparent),
+        radial-gradient(ellipse 48px 6px at 50% 0, transparent 82%, rgba(var(--sidebar-text-rgb), 0.35) 91%, transparent 100%);
+    background-size: 96px 100%;
+    background-repeat: repeat-x;
+    pointer-events: none;
+}
+
+#global-header > .Christmas-Garland {
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0;
+}
+
+.Christmas-Garland--narrow {
+    display: none;
+    grid-area: header;
+    background-color: var(--sidebar-bg);
+}
+
+.Christmas-Snow {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    width: 100%;
+    height: min(32vh, 240px);
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .Christmas-Garland--narrow {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Christmas-Snow {
+        display: none;
+    }
+}
